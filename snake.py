@@ -51,7 +51,7 @@ def check_bound(): #works
     global head_pos
     if head_pos[0] < 0 or head_pos[1] < 0:
         pygame.quit() #need a game over state for this 
-    elif head_pos[0] > (screen.width - 20) or head_pos[1] > (screen.height - 20):
+    elif head_pos[0] > (screen.width - CELL_SIZE) or head_pos[1] > (screen.height - CELL_SIZE):
         pygame.quit()
 
 def check_self():
@@ -90,13 +90,13 @@ while running:
         pygame.draw.rect(
             screen,
             "green",
-            (seg[0], seg[1], 20, 20),
+            (seg[0], seg[1], CELL_SIZE, CELL_SIZE),
         )
 
     pygame.draw.rect(
         screen,
         "red",
-        (food_pos[0], food_pos[1], 20, 20),
+        (food_pos[0], food_pos[1], CELL_SIZE, CELL_SIZE),
     )
     
     score_text = font.render(f"Score: {score}", True, "white")
